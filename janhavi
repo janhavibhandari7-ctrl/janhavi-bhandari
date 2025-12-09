@@ -1,0 +1,185 @@
+task 1 
+
+print("To-Do List")
+task_list = []
+
+def add_task(task):
+    task_list.append(task)
+    print(f"Task '{task}' has been added to the list.")
+
+def remove_task(task):
+    if task in task_list:
+        task_list.remove(task)
+        print(f"Task '{task}' has been removed from the list.")
+    else:
+        print(f"Task '{task}' not found in the list.")
+
+def show_task():
+    if task_list:
+        print("Tasks in the to-do list:")
+        for idx, task in enumerate(task_list, start=1):
+            print(f"{idx}. {task}")
+    else:
+        print("To-do list is empty.")
+
+# Main menu loop
+while True:
+    print("\nTo-Do List Menu:")
+    print("1. Add task")
+    print("2. Remove task")
+    print("3. Show tasks")
+    print("4. Quit")
+    
+    choice = input("Enter your choice (1/2/3/4): ")
+
+    if choice == '1':
+        task = input("Enter the task to add: ")
+        add_task(task)
+    elif choice == '2':
+        task = input("Enter the task to remove: ")
+        remove_task(task)
+    elif choice == '3':
+        show_task()
+    elif choice == '4':
+        print("Finished. Goodbye!")
+        break
+    else:
+        print("Invalid choice. Please choose a valid option.")
+
+task 2
+
+# CALCULATOR
+number1 = int(input("Enter number 1 "))
+number2 = int(input("Enter number 2 "))
+
+print("Number 1:", number1)
+print("Number 2:", number2)
+
+print("Choose operation:")
+print("1. Addition (+)")
+print("2. Subtraction (-)")
+print("3. Multiplication (*)")
+print("4. Division (/)")
+
+choice = input("Enter your choice: ")
+
+if choice == '1':
+    print( number1 + number2)
+elif choice == '2':
+    print( number1 - number2)
+elif choice == '3':
+    print( number1 * number2)
+elif choice == '4':
+    if number2 != 0:
+        print( number1 / number2)
+    else:
+        print("Error: Division by zero is not allowed.")
+else:
+    print("Invalid choice!")
+
+task 3
+
+#ROCK PAPER SCISSOR GAME 
+print( "ROCK PAPER AND SCISSOR GAME" )
+print( "rules are :" )
+print("Rock vs Paper -> Paper wins")
+print("Rock vs Scissors -> Rock wins")
+print("Paper vs Scissors -> Scissors wins")
+print("If both players choose the same option, the game is a tie.")
+
+import random
+
+options = ("rock", "paper", "scissors")
+running = True
+
+while running:
+
+    player = None
+    computer = random.choice(options)
+
+    while player not in options:
+        player = input("Enter a choice (rock, paper, scissors): ")
+
+        print(f"Player: {player}")
+        print(f"Computer: {computer}")
+
+
+    if player == computer:
+        print("It's a tie!")
+    elif player == "rock" and computer == "scissors":
+        print("You win!")
+    elif player == "paper" and computer == "rock":
+        print("You win!")
+    elif player == "scissors" and computer == "paper":
+        print("You win!")
+    else:
+        print("You lose!")
+
+    if not input("Play again? (yes/no): ").lower() == "yes":
+        running = False
+
+print("Thanks for playing game finished")
+
+task 4
+
+contact = {}
+
+def display_contact():
+    print("Name\t\tContact Number")
+    for key in contact:
+        print("{}\t\t{}".format(key, contact[key]))
+
+while True:
+    choice = int(input("1. Add new contact\n2. Search contact\n3. Display contacts\n4. Edit contact\n5. Delete contact\n6. Exit\nEnter choice: "))
+    
+    if choice == 1:
+        name = input("Enter the contact name: ")
+        phone = input("Enter the mobile number: ")
+        contact[name] = phone
+        print(f"Contact added for {name}.\n")
+        
+    elif choice == 2:
+        search_name = input("Enter the contact name to search: ")
+        if search_name in contact:
+            print(f"{search_name}'s contact number is {contact[search_name]}\n")
+        else:
+            print(f"{search_name} not found in contact book.\n")
+            
+    elif choice == 3:
+        if not contact:
+            print("Contact book is empty.\n")
+        else:
+            display_contact()
+            print()
+            
+    elif choice == 4:
+        edit_contact = input("Enter the contact name to edit: ")
+        if edit_contact in contact:
+            phone = input("Enter new mobile number: ")
+            contact[edit_contact] = phone
+            print("Contact updated successfully.\n")
+            display_contact()
+            print()
+        else:
+            print("Name not found in contact book.\n")
+            
+    elif choice == 5:
+        del_contact = input("Enter the contact name to delete: ")
+        if del_contact in contact:
+            confirm = input("Do you want to delete this contact? (y/n): ").lower()
+            if confirm == 'y':
+                contact.pop(del_contact)
+                print(f"Contact for {del_contact} deleted.\n")
+                display_contact()
+                print()
+            else:
+                print("Delete operation cancelled.\n")
+        else:
+            print("Name not found in contact book.\n")
+            
+    elif choice == 6:
+        print("Exiting contact book. Goodbye!")
+        break
+
+    else:
+        print("Invalid choice. Please enter a number between 1 and 6.\n")
